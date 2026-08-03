@@ -1,0 +1,220 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg, #0a0a0f);
+  color: #e0e0e0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  padding-bottom: 60px;
+}
+
+.loadingScreen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100vh; gap: 16px; color: #e8a045; background: #0a0a0f;
+}
+.loadingSpinner {
+  width: 48px; height: 48px;
+  border: 3px solid rgba(232,160,69,0.2); border-top-color: #e8a045;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+  position: fixed; top: 20px; right: 20px; z-index: 9999;
+  padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500;
+  animation: slideIn 0.3s ease;
+}
+.success { background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #22c55e; }
+.error { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #ef4444; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ─── Header ─────────────────────────────────────────── */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 32px;
+  background: rgba(15,15,25,0.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,160,69,0.15);
+  position: sticky; top: 0; z-index: 100;
+}
+.headerLeft { display: flex; align-items: center; gap: 20px; }
+.backBtn {
+  background: rgba(232,160,69,0.1); border: 1px solid rgba(232,160,69,0.25);
+  color: #e8a045; padding: 8px 16px; border-radius: 8px;
+  cursor: pointer; font-size: 13px; transition: all 0.2s;
+}
+.backBtn:hover { background: rgba(232,160,69,0.2); }
+.title { font-size: 24px; font-weight: 700; color: #f0f0f0; margin: 0; }
+.subtitle { font-size: 13px; color: #888; margin: 2px 0 0; }
+
+.createBtn {
+  background: linear-gradient(135deg, #e8a045, #c4832e);
+  border: none; color: #000;
+  padding: 10px 24px; border-radius: 10px;
+  cursor: pointer; font-size: 14px; font-weight: 600;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.createBtn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+/* ─── Stats ──────────────────────────────────────────── */
+.statsGrid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; padding: 24px 32px;
+}
+.statCard {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 20px 24px;
+  display: flex; align-items: center; gap: 16px;
+  transition: all 0.2s;
+}
+.statCard:hover { border-color: rgba(232,160,69,0.3); transform: translateY(-2px); }
+.statIcon { font-size: 28px; }
+.statValue { font-size: 26px; font-weight: 700; color: #e8a045; margin: 0; }
+.statLabel { font-size: 12px; color: #777; margin: 2px 0 0; }
+
+/* ─── Content ────────────────────────────────────────── */
+.content { padding: 0 32px 32px; }
+.sectionTitle { font-size: 18px; font-weight: 600; color: #e0e0e0; margin: 0 0 20px; }
+
+.emptyState {
+  background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 60px; text-align: center;
+}
+.emptyIcon { font-size: 48px; display: block; margin-bottom: 16px; }
+.emptyState h3 { font-size: 18px; color: #888; margin: 0 0 8px; }
+.emptyState p { font-size: 14px; color: #555; margin: 0 0 24px; }
+
+/* ─── Campaign Grid ──────────────────────────────────── */
+.campaignGrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.campaignCard {
+  background: rgba(255,255,255,0.02); border: 1px solid;
+  border-radius: 16px; padding: 24px;
+  transition: all 0.2s;
+}
+.campaignCard:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+.cardHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.campType {
+  font-size: 12px; font-weight: 600; padding: 4px 10px;
+  border: 1px solid; border-radius: 20px;
+}
+.campStatus { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.campName { font-size: 16px; font-weight: 600; color: #e0e0e0; margin: 0 0 6px; }
+.campSubject { font-size: 13px; color: #888; margin: 0 0 10px; font-style: italic; }
+.campBody { font-size: 13px; color: #666; line-height: 1.5; margin: 0 0 16px; }
+
+.campMeta { display: flex; gap: 16px; margin-bottom: 16px; }
+.metaItem { font-size: 12px; color: #777; }
+
+.dispatchBtn {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(232,160,69,0.15), rgba(200,130,30,0.08));
+  border: 1px solid rgba(232,160,69,0.4);
+  color: #e8a045; padding: 10px; border-radius: 10px;
+  cursor: pointer; font-size: 14px; font-weight: 600;
+  transition: all 0.2s;
+}
+.dispatchBtn:hover:not(:disabled) { background: rgba(232,160,69,0.25); }
+.dispatchBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── Modal ──────────────────────────────────────────── */
+.modalOverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal {
+  background: #13131e; border: 1px solid rgba(232,160,69,0.2);
+  border-radius: 20px; width: 100%; max-width: 620px; padding: 32px;
+  position: relative; max-height: 90vh; overflow-y: auto;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modalClose {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: #888; width: 32px; height: 32px; border-radius: 50%;
+  cursor: pointer; font-size: 18px; line-height: 1;
+  transition: all 0.2s;
+}
+.modalClose:hover { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #ef4444; }
+.modalTitle { font-size: 20px; font-weight: 700; color: #f0f0f0; margin: 0 0 24px; }
+
+/* ─── Form Fields ────────────────────────────────────── */
+.fieldGroup { margin-bottom: 18px; }
+.fieldLabel { font-size: 12px; font-weight: 600; color: #777; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px; }
+
+.typeGrid { display: flex; flex-wrap: wrap; gap: 8px; }
+.typeBtn {
+  padding: 7px 14px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  color: #888; cursor: pointer; font-size: 13px;
+  transition: all 0.15s;
+}
+.typeBtn:hover { border-color: rgba(232,160,69,0.3); color: #e8a045; }
+.typeBtnActive { font-weight: 600; }
+
+.templateHint { font-size: 11px; color: #555; margin: 6px 0 0; font-style: italic; }
+
+.input {
+  width: 100%; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+  padding: 11px 14px; color: #e0e0e0; font-size: 14px;
+  outline: none; box-sizing: border-box; transition: border-color 0.2s;
+}
+.input:focus { border-color: rgba(232,160,69,0.5); }
+.input::placeholder { color: #444; }
+
+.textarea {
+  width: 100%; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+  padding: 11px 14px; color: #e0e0e0; font-size: 14px;
+  font-family: inherit; outline: none; resize: vertical;
+  box-sizing: border-box; transition: border-color 0.2s; line-height: 1.6;
+}
+.textarea:focus { border-color: rgba(232,160,69,0.5); }
+.textarea::placeholder { color: #444; }
+
+/* ─── Targeting ──────────────────────────────────────── */
+.targetSection {
+  background: rgba(232,160,69,0.04); border: 1px solid rgba(232,160,69,0.12);
+  border-radius: 12px; padding: 20px; margin-bottom: 20px;
+}
+.targetTitle { font-size: 14px; font-weight: 600; color: #e8a045; margin: 0 0 14px; }
+.targetGrid { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.checkboxLabel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #ccc; cursor: pointer; }
+.targetField { display: flex; flex-direction: column; gap: 6px; }
+.inputSm {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 8px 12px; color: #e0e0e0;
+  font-size: 13px; outline: none; width: 120px;
+}
+.targetHint { font-size: 12px; color: #555; margin: 10px 0 0; }
+
+.formActions { display: flex; gap: 10px; }
+.saveBtn {
+  background: linear-gradient(135deg, #e8a045, #c4832e);
+  border: none; color: #000;
+  padding: 12px 28px; border-radius: 10px;
+  cursor: pointer; font-size: 14px; font-weight: 600;
+  transition: opacity 0.2s;
+}
+.saveBtn:hover { opacity: 0.9; }
+.cancelBtn {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: #888; padding: 12px 20px; border-radius: 10px;
+  cursor: pointer; font-size: 14px; transition: all 0.2s;
+}
+.cancelBtn:hover { border-color: rgba(255,255,255,0.2); color: #ccc; }
+
+@media (max-width: 1024px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .campaignGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 12px; }
+  .content, .statsGrid { padding: 16px; }
+}
