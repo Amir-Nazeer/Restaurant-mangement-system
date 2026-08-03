@@ -14,7 +14,7 @@ export default function CheckInPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<any>(null);
-  
+
   const scannerRef = useRef<any>(null);
   const isScanningRef = useRef<boolean>(false);
 
@@ -40,7 +40,7 @@ export default function CheckInPage() {
   // Handle successful scan
   const handleCheckIn = async (reservationId: string) => {
     if (loading) return;
-    
+
     // Stop scanning immediately to prevent double scans
     stopScanner();
 
@@ -48,12 +48,12 @@ export default function CheckInPage() {
       setLoading(true);
       setError(null);
       setSuccessData(null);
-      
+
       const cleanId = reservationId.trim();
       const res = await restaurantAPI.checkInReservation(cleanId);
-      
+
       setSuccessData(res.reservation);
-      
+
       // Auto reset success card after 6 seconds
       setTimeout(() => {
         // Only reset if they are still on the success screen
@@ -83,7 +83,7 @@ export default function CheckInPage() {
 
     try {
       const { Html5QrcodeScanner } = await import('html5-qrcode');
-      
+
       // Clear any existing scanner element leftovers
       const readerEl = document.getElementById('reader');
       if (readerEl) {
@@ -177,7 +177,7 @@ export default function CheckInPage() {
           </p>
           <div style={{ marginTop: '24px' }}>
             <Link href="/" className="btn-primary">
-              Return to Homepage
+              Return to Home page
             </Link>
           </div>
         </div>
@@ -207,7 +207,7 @@ export default function CheckInPage() {
           <div className={styles.resultIcon}>✅</div>
           <h2 className={`${styles.resultTitle} ${styles.successTitle}`}>Check-in Successful!</h2>
           <p style={{ marginBottom: '20px' }}>The guest has been seated successfully.</p>
-          
+
           <div className={styles.detailsList}>
             <div className={styles.detailItem}>
               <span className={styles.detailLabel}>Guest Name</span>
@@ -240,7 +240,7 @@ export default function CheckInPage() {
           <div className={styles.resultIcon}>❌</div>
           <h2 className={`${styles.resultTitle} ${styles.errorTitle}`}>Check-in Failed</h2>
           <p style={{ marginBottom: '20px' }}>{error}</p>
-          
+
           <button onClick={handleReset} className={styles.resetBtn}>
             Try Again
           </button>
@@ -250,13 +250,13 @@ export default function CheckInPage() {
       {!loading && !successData && !error && (
         <div className={`${styles.card} glass-card`}>
           <div className={styles.tabContainer}>
-            <button 
+            <button
               className={`${styles.tabBtn} ${activeTab === 'camera' ? styles.activeTab : ''}`}
               onClick={() => setActiveTab('camera')}
             >
               📷 Camera Scan
             </button>
-            <button 
+            <button
               className={`${styles.tabBtn} ${activeTab === 'manual' ? styles.activeTab : ''}`}
               onClick={() => setActiveTab('manual')}
             >
@@ -275,9 +275,9 @@ export default function CheckInPage() {
             <form onSubmit={handleManualSubmit} className={styles.manualForm}>
               <div className={styles.inputGroup}>
                 <label className={styles.inputLabel} htmlFor="resvId">Reservation ID</label>
-                <input 
+                <input
                   id="resvId"
-                  type="text" 
+                  type="text"
                   value={manualId}
                   onChange={(e) => setManualId(e.target.value)}
                   placeholder="Paste or enter reservation ID (e.g. uuid-string)"
