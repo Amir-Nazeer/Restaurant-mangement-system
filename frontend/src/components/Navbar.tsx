@@ -98,14 +98,14 @@ export default function Navbar() {
               {t('nav.login')}
             </Link>
             <Link href="/register" className={styles.signupBtn}>
-              Register
+              Join Now
             </Link>
           </>
         )}
 
         <div className={styles.langSelectorWrapper}>
-          <select 
-            value={language} 
+          <select
+            value={language}
             onChange={(e) => setLanguage(e.target.value as any)}
             className={styles.langSelect}
           >

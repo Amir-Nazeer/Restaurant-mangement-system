@@ -105,7 +105,7 @@ export default function LoginPage() {
         <p className={styles.footerText}>
           Don&apos;t have an account?{' '}
           <Link href="/register" className={styles.linkText}>
-            Register here
+            Register Now
           </Link>
         </p>
       </div>
